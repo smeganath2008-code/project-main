@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRIVEX | Luxury Automotive</title>
+<title>DRIVEX | Premium Luxury Cars</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -18,29 +18,28 @@
 
 :root{
     --bg:#080b12;
-    --card:#111722;
+    --card:#121a28;
+    --text:#ffffff;
+    --muted:#aab2c0;
     --gold:#ff5722;
     --gold2:#ff9d42;
-    --white:#fff;
-    --muted:#a3aab8;
 }
 
 body{
     font-family:'Outfit',sans-serif;
     background:var(--bg);
-    color:white;
-    overflow-x:hidden;
+    color:var(--text);
     transition:.4s;
 }
 
 body.light{
-    --bg:#f4f5f8;
+    --bg:#f1f3f7;
     --card:#ffffff;
-    --white:#151925;
+    --text:#151925;
     --muted:#626b7a;
 }
 
-button,a{
+button,input,select{
     font-family:inherit;
 }
 
@@ -50,22 +49,23 @@ header{
     position:sticky;
     top:0;
     z-index:1000;
-    padding:18px 8%;
-    background:rgba(8,11,18,.85);
+    padding:18px 7%;
+    background:rgba(8,11,18,.92);
     backdrop-filter:blur(20px);
-    border-bottom:1px solid #ffffff15;
+    border-bottom:1px solid #ffffff18;
 }
 
 .navbar{
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
 }
 
 .logo{
     font-size:30px;
     font-weight:800;
     letter-spacing:2px;
+    color:white;
 }
 
 .logo span{
@@ -76,28 +76,28 @@ header{
 .nav-links{
     display:flex;
     list-style:none;
-    gap:35px;
+    gap:30px;
 }
 
 .nav-links a{
     color:white;
     text-decoration:none;
-    font-size:15px;
+    font-weight:600;
     transition:.3s;
 }
 
 .nav-links a:hover{
     color:var(--gold);
-    text-shadow:0 0 12px var(--gold);
+    text-shadow:0 0 15px var(--gold);
 }
 
 .nav-actions button{
-    border:none;
     background:none;
+    border:none;
     color:white;
     font-size:23px;
     cursor:pointer;
-    margin-left:15px;
+    margin-left:12px;
 }
 
 .menu-btn{
@@ -107,78 +107,78 @@ header{
 /* HERO */
 
 .hero{
-    min-height:680px;
+    min-height:650px;
     display:flex;
     align-items:center;
-    padding:80px 10%;
-    position:relative;
+    padding:70px 9%;
     background:
-    linear-gradient(90deg,#080b12 5%,rgba(8,11,18,.88) 38%,transparent 100%),
+    linear-gradient(90deg,#080b12 5%,#080b12dd 40%,transparent),
     url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800")
     center/cover;
+    position:relative;
+    overflow:hidden;
 }
 
-.hero::before{
+.hero::after{
     content:"";
     position:absolute;
     width:350px;
     height:350px;
     background:var(--gold);
     filter:blur(180px);
-    opacity:.22;
+    opacity:.25;
     left:-100px;
-    top:100px;
 }
 
 .hero-content{
     max-width:650px;
     position:relative;
-    animation:slideUp 1s ease;
+    z-index:2;
+    animation:slideUp 1s;
 }
 
 .tag{
     color:var(--gold2);
-    letter-spacing:5px;
     font-size:13px;
-    font-weight:700;
+    font-weight:800;
+    letter-spacing:5px;
     margin-bottom:25px;
 }
 
 .hero h1{
     font-size:75px;
     line-height:1.1;
-    font-weight:800;
     margin-bottom:25px;
 }
 
 .hero h1 span{
     color:var(--gold);
-    text-shadow:0 0 30px #ff572288;
+    text-shadow:0 0 30px #ff572277;
 }
 
 .hero p{
-    color:#d1d5df;
+    color:#ddd;
     font-size:17px;
     line-height:1.9;
 }
 
 .btn{
     display:inline-block;
-    padding:15px 30px;
+    padding:14px 24px;
     background:linear-gradient(135deg,#ff5722,#ff9d42);
     color:white;
     border:none;
-    border-radius:6px;
+    border-radius:7px;
+    font-weight:700;
     text-decoration:none;
     cursor:pointer;
-    font-size:15px;
-    font-weight:700;
+    margin-top:20px;
+    box-shadow:0 0 20px #ff572244;
     transition:.3s;
-    box-shadow:0 0 20px #ff572255;
 }
 
 .btn:hover{
-    transform:translateY(-4px);
+    transform:translateY(-5px);
     box-shadow:0 0 35px #ff5722aa;
 }
 
@@ -187,11 +187,11 @@ header{
 .stats{
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    padding:35px 8%;
-    background:#101722;
-    border-top:1px solid #ffffff12;
-    border-bottom:1px solid #ffffff12;
     text-align:center;
+    padding:35px 7%;
+    background:#111a28;
+    border-top:1px solid #ffffff15;
+    border-bottom:1px solid #ffffff15;
 }
 
 .stat h2{
@@ -204,30 +204,26 @@ header{
     margin-top:8px;
 }
 
-/* SECTIONS */
-
-section{
-    scroll-margin-top:85px;
-}
+/* CAR SECTION */
 
 .cars-section{
-    padding:90px 8%;
+    padding:85px 7%;
 }
 
 .section-title{
     text-align:center;
-    margin-bottom:45px;
+    margin-bottom:40px;
 }
 
 .section-title p{
     color:var(--gold);
-    letter-spacing:4px;
     font-weight:bold;
+    letter-spacing:4px;
 }
 
 .section-title h2{
-    font-size:43px;
-    margin-top:15px;
+    font-size:42px;
+    margin-top:12px;
 }
 
 .section-title span{
@@ -240,7 +236,7 @@ section{
     display:flex;
     justify-content:center;
     gap:15px;
-    margin-bottom:45px;
+    margin-bottom:40px;
 }
 
 .filters input,
@@ -248,7 +244,7 @@ section{
     width:280px;
     padding:15px;
     background:var(--card);
-    color:var(--white);
+    color:var(--text);
     border:1px solid #ff572255;
     border-radius:8px;
     outline:none;
@@ -259,34 +255,33 @@ section{
     box-shadow:0 0 15px #ff572255;
 }
 
-/* CARDS */
+/* 4 CARS GRID */
 
 .car-container{
     display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:30px;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:22px;
 }
 
 .car-card{
     background:var(--card);
-    border:1px solid #ffffff12;
+    border:1px solid #ffffff15;
     border-radius:15px;
     overflow:hidden;
     transition:.4s;
-    position:relative;
 }
 
 .car-card:hover{
     transform:translateY(-10px);
     border-color:var(--gold);
-    box-shadow:0 0 30px #ff572233,
-               0 15px 40px #0008;
+    box-shadow:0 0 15px #ff572255,
+               0 15px 35px #0007;
 }
 
 .car-image{
-    height:280px;
-    overflow:hidden;
+    height:190px;
     position:relative;
+    overflow:hidden;
 }
 
 .car-image img{
@@ -296,80 +291,87 @@ section{
     transition:.6s;
 }
 
-.car-card:hover .car-image img{
-    transform:scale(1.1);
+.car-card:hover img{
+    transform:scale(1.12);
 }
 
 .car-badge{
     position:absolute;
-    top:18px;
-    left:18px;
+    top:13px;
+    left:13px;
     background:var(--gold);
-    padding:7px 15px;
+    padding:6px 12px;
     border-radius:5px;
-    font-size:12px;
+    font-size:11px;
     font-weight:bold;
-    color:white;
 }
 
 .car-info{
-    padding:25px;
+    padding:18px;
 }
 
 .car-info h3{
-    font-size:26px;
-    color:var(--white);
+    font-size:21px;
+    color:var(--text);
 }
 
 .car-info p{
     color:var(--muted);
-    margin-top:12px;
+    margin-top:10px;
+    font-size:14px;
 }
 
 .car-price{
     color:var(--gold)!important;
-    font-size:25px;
+    font-size:21px!important;
     font-weight:800;
 }
 
 .card-buttons{
     display:flex;
-    gap:15px;
+    gap:8px;
     align-items:center;
+}
+
+.card-buttons .btn{
+    flex:1;
+    padding:11px 8px;
+    font-size:11px;
 }
 
 .wishlist{
     margin-top:20px;
-    padding:12px 17px;
-    font-size:23px;
-    color:var(--gold);
+    padding:9px 12px;
+    font-size:22px;
     border:1px solid var(--gold);
+    color:var(--gold);
     background:transparent;
     border-radius:7px;
     cursor:pointer;
     transition:.3s;
 }
 
-.wishlist:hover{
+.wishlist:hover,
+.wishlist.active{
     background:var(--gold);
     color:white;
-    box-shadow:0 0 20px #ff5722;
+    box-shadow:0 0 15px var(--gold);
 }
 
 /* FEATURES */
 
 .features{
-    padding:80px 8%;
+    padding:80px 7%;
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:25px;
 }
 
 .feature{
-    padding:40px 25px;
-    text-align:center;
     background:var(--card);
-    border:1px solid #ffffff12;
+    text-align:center;
+    padding:35px 25px;
+    border:1px solid #ffffff15;
     border-radius:12px;
     transition:.4s;
 }
@@ -385,8 +387,8 @@ section{
 }
 
 .feature h3{
-    margin:20px 0;
     color:var(--gold);
+    margin:18px 0;
 }
 
 .feature p{
@@ -397,7 +399,7 @@ section{
 /* ABOUT */
 
 .about{
-    padding:100px 12%;
+    padding:90px 12%;
     text-align:center;
     background:
     linear-gradient(#101722ed,#101722ed),
@@ -406,7 +408,7 @@ section{
 }
 
 .about h2{
-    font-size:42px;
+    font-size:40px;
     margin:20px 0;
 }
 
@@ -415,37 +417,37 @@ section{
 }
 
 .about p{
-    color:#bbb;
-    line-height:1.9;
     max-width:750px;
     margin:auto;
+    color:#ccc;
+    line-height:1.9;
 }
 
 /* BOOKING */
 
 .booking{
-    padding:90px 20px;
+    padding:85px 20px;
     text-align:center;
 }
 
 .booking form{
-    max-width:480px;
-    margin:35px auto;
+    max-width:470px;
+    margin:30px auto;
     padding:35px;
     background:var(--card);
     border:1px solid #ff572255;
     border-radius:15px;
-    box-shadow:0 0 35px #ff572211;
+    box-shadow:0 0 30px #ff572222;
     display:flex;
     flex-direction:column;
-    gap:17px;
+    gap:15px;
 }
 
 .booking input,
 .booking select{
     padding:15px;
     background:var(--bg);
-    color:var(--white);
+    color:var(--text);
     border:1px solid #ffffff25;
     border-radius:7px;
     outline:none;
@@ -454,7 +456,10 @@ section{
 .booking input:focus,
 .booking select:focus{
     border-color:var(--gold);
-    box-shadow:0 0 12px #ff572244;
+}
+
+.booking button{
+    width:100%;
 }
 
 /* FOOTER */
@@ -463,7 +468,7 @@ footer{
     background:#060910;
     text-align:center;
     padding:40px 20px;
-    border-top:1px solid #ff572233;
+    border-top:1px solid #ff572244;
 }
 
 footer h2 span{
@@ -475,7 +480,7 @@ footer p{
     margin-top:15px;
 }
 
-/* ANIMATION */
+/* ANIMATIONS */
 
 @keyframes slideUp{
     from{
@@ -490,8 +495,8 @@ footer p{
 
 .reveal{
     opacity:0;
-    transform:translateY(35px);
-    transition:all .8s ease;
+    transform:translateY(30px);
+    transition:.8s;
 }
 
 .reveal.show{
@@ -502,23 +507,16 @@ footer p{
 /* LIGHT MODE */
 
 body.light header{
-    background:rgba(255,255,255,.9);
+    background:rgba(255,255,255,.95);
 }
 
 body.light .nav-links a,
 body.light .nav-actions button{
-    color:#151925;
-}
-
-body.light .hero{
-    background:
-    linear-gradient(90deg,#080b12 5%,rgba(8,11,18,.8) 40%,transparent),
-    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800")
-    center/cover;
+    color:#111;
 }
 
 body.light .stats{
-    background:#e8ebf1;
+    background:#e3e7ee;
 }
 
 body.light .about{
@@ -527,7 +525,13 @@ body.light .about{
 
 /* RESPONSIVE */
 
-@media(max-width:768px){
+@media(max-width:1100px){
+    .car-container{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:850px){
 
     header{
         padding:18px 5%;
@@ -556,26 +560,41 @@ body.light .about{
         color:white!important;
     }
 
+    .hero h1{
+        font-size:48px;
+    }
+
+    .car-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:550px){
+
     .hero{
-        min-height:520px;
-        padding:50px 7%;
+        min-height:500px;
+        padding:45px 7%;
     }
 
     .hero h1{
-        font-size:45px;
-    }
-
-    .hero p{
-        font-size:15px;
+        font-size:40px;
     }
 
     .stats{
         grid-template-columns:repeat(2,1fr);
-        gap:30px;
+        gap:25px;
     }
 
     .car-container{
         grid-template-columns:1fr;
+    }
+
+    .car-image{
+        height:230px;
     }
 
     .filters{
@@ -587,24 +606,16 @@ body.light .about{
         width:100%;
     }
 
-    .features{
-        grid-template-columns:1fr;
-    }
-
     .section-title h2{
-        font-size:32px;
-    }
-
-    .about h2{
         font-size:32px;
     }
 }
 
 @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{
-        scroll-behavior:auto!important;
-        animation:none!important;
-        transition:none!important;
+        scroll-behavior:auto;
+        animation:none;
+        transition:none;
     }
 }
 </style>
@@ -627,8 +638,8 @@ body.light .about{
 </ul>
 
 <div class="nav-actions">
-<button id="themeBtn" aria-label="Toggle theme">☀️</button>
-<button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+<button id="themeBtn">🌙</button>
+<button class="menu-btn" id="menuBtn">☰</button>
 </div>
 
 </nav>
@@ -640,7 +651,7 @@ body.light .about{
 
 <div class="hero-content">
 
-<p class="tag">✦ THE ART OF AUTOMOTIVE LUXURY</p>
+<p class="tag">✦ PREMIUM AUTOMOTIVE COLLECTION</p>
 
 <h1>DRIVE YOUR <span>DREAMS.</span></h1>
 
@@ -648,10 +659,10 @@ body.light .about{
 Discover extraordinary luxury cars.
 Experience incredible performance,
 premium comfort and timeless design.
-Your journey to excellence starts here.
+Your dream car is waiting for you!
 </p>
 
-<a href="#cars" class="btn">EXPLORE COLLECTION →</a>
+<a href="#cars" class="btn">EXPLORE CARS →</a>
 
 </div>
 </section>
@@ -677,7 +688,7 @@ Your journey to excellence starts here.
 
 <div class="stat">
 <h2>5★</h2>
-<p>Customer Experience</p>
+<p>Best Experience</p>
 </div>
 
 </section>
@@ -686,12 +697,12 @@ Your journey to excellence starts here.
 
 <section class="cars-section" id="cars">
 
-<div class="section-title reveal">
+<div class="section-title">
 <p>✦ EXCLUSIVE COLLECTION</p>
-<h2>Find Your <span>Perfect Car</span></h2>
+<h2>Explore Our <span>Luxury Cars</span></h2>
 </div>
 
-<div class="filters reveal">
+<div class="filters">
 
 <input type="text" id="searchInput"
 placeholder="🔍 Search your dream car...">
@@ -717,7 +728,7 @@ placeholder="🔍 Search your dream car...">
 <div class="feature reveal">
 <h1>🏎️</h1>
 <h3>Premium Collection</h3>
-<p>Discover exclusive luxury vehicles with exceptional quality.</p>
+<p>Explore exclusive luxury vehicles with exceptional quality.</p>
 </div>
 
 <div class="feature reveal">
@@ -744,9 +755,9 @@ placeholder="🔍 Search your dream car...">
 
 <p>
 DriveX is a premium automotive destination.
-Explore extraordinary cars, discover elegant designs
-and experience the perfect combination of performance
-and luxury. We bring your dream car closer to reality.
+Discover elegant designs, advanced technology
+and extraordinary performance.
+We bring your dream car closer to reality.
 </p>
 
 </section>
@@ -794,39 +805,100 @@ CONFIRM BOOKING →
 
 <p>© 2026 DriveX. All Rights Reserved.</p>
 
-<p>Luxury • Performance • Excellence</p>
+<p>Luxury | Performance | Excellence</p>
 
 </footer>
 
 <script>
 
-/* CAR DATABASE */
+/* CAR DATABASE - 12 CARS */
 
 const cars=[
+
 {
 name:"BMW M4",
 brand:"BMW",
 price:"₹1.55 Crore",
 image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900"
 },
+
 {
 name:"Mercedes C-Class",
 brand:"Mercedes",
 price:"₹61 Lakh",
 image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900"
 },
+
 {
 name:"Audi R8",
 brand:"Audi",
 price:"₹2.30 Crore",
 image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=900"
 },
+
 {
 name:"Porsche 911",
 brand:"Porsche",
 price:"₹2 Crore",
 image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900"
+},
+
+{
+name:"BMW 7 Series",
+brand:"BMW",
+price:"₹1.81 Crore",
+image:"https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=900"
+},
+
+{
+name:"Mercedes AMG GT",
+brand:"Mercedes",
+price:"₹2.71 Crore",
+image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900"
+},
+
+{
+name:"Audi A8",
+brand:"Audi",
+price:"₹1.34 Crore",
+image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=900"
+},
+
+{
+name:"Porsche Cayenne",
+brand:"Porsche",
+price:"₹1.42 Crore",
+image:"https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=900"
+},
+
+{
+name:"BMW X5",
+brand:"BMW",
+price:"₹1 Crore",
+image:"https://images.unsplash.com/photo-1523983388277-336a66bf9bcd?w=900"
+},
+
+{
+name:"Mercedes G-Class",
+brand:"Mercedes",
+price:"₹2.55 Crore",
+image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900"
+},
+
+{
+name:"Audi Q8",
+brand:"Audi",
+price:"₹1.17 Crore",
+image:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=900"
+},
+
+{
+name:"Porsche Taycan",
+brand:"Porsche",
+price:"₹1.70 Crore",
+image:"https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=900"
 }
+
 ];
 
 /* ELEMENTS */
@@ -834,13 +906,16 @@ image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900"
 const carContainer=document.getElementById("carContainer");
 const carSelect=document.getElementById("carSelect");
 
-/* LOAD BOOKING OPTIONS */
+/* BOOKING DROPDOWN */
 
 cars.forEach(car=>{
+
     const option=document.createElement("option");
     option.value=car.name;
     option.textContent=car.name;
+
     carSelect.appendChild(option);
+
 });
 
 /* DISPLAY CARS */
@@ -850,9 +925,12 @@ function displayCars(data){
     carContainer.innerHTML="";
 
     if(data.length===0){
+
         carContainer.innerHTML=
-        "<h3 style='text-align:center;color:#ff5722'>No Cars Found!</h3>";
+        "<h3 style='color:#ff5722;text-align:center'>No Cars Found!</h3>";
+
         return;
+
     }
 
     data.forEach(car=>{
@@ -863,8 +941,13 @@ function displayCars(data){
         card.innerHTML=`
 
         <div class="car-image">
-            <img src="${car.image}" alt="${car.name}" loading="lazy">
+
+            <img src="${car.image}"
+            alt="${car.name}"
+            loading="lazy">
+
             <span class="car-badge">PREMIUM</span>
+
         </div>
 
         <div class="car-info">
@@ -878,7 +961,7 @@ function displayCars(data){
             <div class="card-buttons">
 
                 <button class="btn bookBtn">
-                    BOOK TEST DRIVE →
+                    BOOK NOW →
                 </button>
 
                 <button class="wishlist"
@@ -887,7 +970,9 @@ function displayCars(data){
 
             </div>
 
-        </div>`;
+        </div>
+
+        `;
 
         /* WISHLIST */
 
@@ -898,21 +983,26 @@ function displayCars(data){
             const active=
             wishBtn.getAttribute("aria-pressed")==="true";
 
-            wishBtn.setAttribute("aria-pressed",String(!active));
+            wishBtn.setAttribute(
+                "aria-pressed",
+                String(!active)
+            );
 
             wishBtn.innerHTML=active?"♡":"♥";
+
+            wishBtn.classList.toggle("active",!active);
 
         });
 
         /* BOOK BUTTON */
 
-        card.querySelector(".bookBtn").addEventListener("click",()=>{
+        card.querySelector(".bookBtn")
+        .addEventListener("click",()=>{
 
             carSelect.value=car.name;
 
-            document.getElementById("contact").scrollIntoView({
-                behavior:"smooth"
-            });
+            document.getElementById("contact")
+            .scrollIntoView({behavior:"smooth"});
 
         });
 
@@ -924,6 +1014,8 @@ function displayCars(data){
 
 }
 
+/* INITIAL DISPLAY */
+
 displayCars(cars);
 
 /* SEARCH & FILTER */
@@ -931,14 +1023,18 @@ displayCars(cars);
 function filterCars(){
 
     const search=
-    document.getElementById("searchInput").value.toLowerCase();
+    document.getElementById("searchInput")
+    .value.toLowerCase().trim();
 
     const brand=
     document.getElementById("brandFilter").value;
 
     const filtered=cars.filter(car=>{
 
-        return car.name.toLowerCase().includes(search) &&
+        return (
+            car.name.toLowerCase().includes(search) ||
+            car.brand.toLowerCase().includes(search)
+        ) &&
         (brand==="all" || car.brand===brand);
 
     });
@@ -953,7 +1049,7 @@ document.getElementById("searchInput")
 document.getElementById("brandFilter")
 .addEventListener("change",filterCars);
 
-/* THEME */
+/* DARK / LIGHT MODE */
 
 document.getElementById("themeBtn")
 .addEventListener("click",()=>{
@@ -979,8 +1075,10 @@ document.querySelectorAll(".nav-links a")
 .forEach(link=>{
 
     link.addEventListener("click",()=>{
+
         document.getElementById("navLinks")
         .classList.remove("active");
+
     });
 
 });
@@ -993,10 +1091,12 @@ document.getElementById("bookingForm")
     event.preventDefault();
 
     const name=
-    document.getElementById("customerName").value.trim();
+    document.getElementById("customerName")
+    .value.trim();
 
     const email=
-    document.getElementById("customerEmail").value.trim();
+    document.getElementById("customerEmail")
+    .value.trim();
 
     const car=carSelect.value;
 
@@ -1004,39 +1104,44 @@ document.getElementById("bookingForm")
     document.getElementById("bookingDate").value;
 
     if(!name || !email || !car || !date){
+
         alert("Please fill all fields!");
         return;
+
     }
 
     alert(
-    "🎉 Thank You "+name+"!\n\n"+
-    "Car: "+car+"\n"+
-    "Email: "+email+"\n"+
-    "Date: "+date+"\n\n"+
-    "Your test drive request has been received!"
+        "🎉 Thank You "+name+"!\n\n"+
+        "Car: "+car+"\n"+
+        "Email: "+email+"\n"+
+        "Date: "+date+"\n\n"+
+        "Your test drive request is received!"
     );
 
     event.target.reset();
 
 });
 
-/* MINIMUM DATE */
+/* MINIMUM BOOKING DATE */
 
 document.getElementById("bookingDate").min=
 new Date().toLocaleDateString("en-CA");
 
-/* SCROLL REVEAL */
+/* SCROLL ANIMATION */
 
 function observeReveal(){
 
-    const elements=document.querySelectorAll(".reveal:not(.show)");
+    const elements=
+    document.querySelectorAll(".reveal:not(.show)");
 
     if(!("IntersectionObserver" in window)){
+
         elements.forEach(el=>el.classList.add("show"));
         return;
+
     }
 
-    const observer=new IntersectionObserver((entries)=>{
+    const observer=new IntersectionObserver(entries=>{
 
         entries.forEach(entry=>{
 
