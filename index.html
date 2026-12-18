@@ -4,12 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRIVEX | Luxury Cars</title>
-
+<title>DRIVEX | Premium Luxury Cars</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Outfit,sans-serif;scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;scroll-behavior:smooth}
 :root{--bg:#080b12;--card:#121a28;--text:#fff;--muted:#aab3c5;--gold:#ff5722;--gold2:#ff9d42}
 body{background:var(--bg);color:var(--text)}
 body.light{--bg:#f4f6fa;--card:#fff;--text:#101828;--muted:#667085}
@@ -43,7 +42,7 @@ input,select,textarea{padding:13px;border:1px solid #344054;background:var(--car
 .car-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
 .car-card{background:var(--card);border-radius:15px;overflow:hidden;border:1px solid #263247;transition:.3s}
 .car-card:hover{transform:translateY(-7px);border-color:var(--gold)}
-.car-card img{width:100%;height:220px;object-fit:cover}
+.car-card img{width:100%;height:220px;object-fit:cover;background:#263247}
 .car-info{padding:20px}
 .car-info h3{font-size:22px;margin-bottom:10px}
 .car-info p{color:var(--muted);margin:7px 0}
@@ -86,8 +85,10 @@ footer span{color:var(--gold2)}
 <nav>
 <div class="logo">DRIVE<span>X</span></div>
 <div class="navlinks" id="navlinks">
-<a href="#home">Home</a><a href="#cars">Cars</a>
-<a href="#about">About</a><a href="#services">Services</a>
+<a href="#home">Home</a>
+<a href="#cars">Cars</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
 <a href="#contact">Contact</a>
 </div>
 <div>
@@ -119,6 +120,7 @@ footer span{color:var(--gold2)}
 <h2>Explore Our <span>Luxury Cars</span></h2>
 <p>Find your dream car with DRIVEX</p>
 </div>
+
 <div class="filters">
 <input id="searchCar" placeholder="Search car..." oninput="renderCars()">
 <select id="brandFilter" onchange="renderCars()">
@@ -156,7 +158,10 @@ footer span{color:var(--gold2)}
 </section>
 
 <section id="services">
-<div class="section-title"><h2>Our <span>Services</span></h2><p>More features for your luxury experience</p></div>
+<div class="section-title">
+<h2>Our <span>Services</span></h2>
+<p>More features for your luxury experience</p>
+</div>
 <div class="feature-grid">
 <div class="feature"><h3>❤️ Wishlist</h3><button onclick="showWishlist()">View Wishlist</button></div>
 <div class="feature"><h3>⚖️ Compare Cars</h3><button onclick="showCompare()">Compare Cars</button></div>
@@ -168,7 +173,10 @@ footer span{color:var(--gold2)}
 </section>
 
 <section id="contact">
-<div class="section-title"><h2>Contact <span>Us</span></h2><p>Get in touch with DRIVEX</p></div>
+<div class="section-title">
+<h2>Contact <span>Us</span></h2>
+<p>Get in touch with DRIVEX</p>
+</div>
 <div class="contact-box">
 <form onsubmit="sendMessage(event)">
 <input id="contactName" placeholder="Your Name" required>
@@ -201,7 +209,17 @@ const cars=[
 {id:3,name:"Audi R8",brand:"Audi",price:25000000,year:2024,fuel:"Petrol",power:"602 HP",image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800"},
 {id:4,name:"Porsche 911",brand:"Porsche",price:19000000,year:2025,fuel:"Petrol",power:"379 HP",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"},
 {id:5,name:"BMW 7 Series",brand:"BMW",price:18000000,year:2025,fuel:"Diesel",power:"375 HP",image:"https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=800"},
-{id:6,name:"Mercedes AMG GT",brand:"Mercedes",price:27500000,year:2025,fuel:"Petrol",power:"577 HP",image:"https://images.unsplash.com/photo-1618843479618-39b6c8e8f6f1?w=800"},
+{
+id:6,
+name:"Mercedes AMG GT",
+brand:"Mercedes",
+price:27500000,
+year:2025,
+fuel:"Petrol",
+power:"577 HP",
+image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800",
+fallback:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800"
+},
 {id:7,name:"Audi A8",brand:"Audi",price:15000000,year:2024,fuel:"Petrol",power:"335 HP",image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800"},
 {id:8,name:"Porsche Cayenne",brand:"Porsche",price:15000000,year:2025,fuel:"Petrol",power:"348 HP",image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"},
 {id:9,name:"BMW X5",brand:"BMW",price:9500000,year:2025,fuel:"Diesel",power:"335 HP",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800"},
@@ -231,7 +249,8 @@ if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
 
 document.getElementById("carGrid").innerHTML=filtered.map(c=>`
 <div class="car-card">
-<img src="${c.image}" alt="${c.name}">
+<img src="${c.image}" alt="${c.name}"
+onerror="this.onerror=null;this.src='${c.fallback||'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800'}'">
 <div class="car-info">
 <h3>${c.name}</h3>
 <p>Brand: ${c.brand}</p>
@@ -257,7 +276,7 @@ document.getElementById("mainModal").style.display="none";
 function viewCar(id){
 let c=cars.find(x=>x.id===id);
 openModal(`<h2>${c.name}</h2>
-<img src="${c.image}" style="width:100%;border-radius:10px">
+<img src="${c.image}" onerror="this.onerror=null;this.src='${c.fallback||'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800'}'" style="width:100%;border-radius:10px">
 <p class="result">Brand: ${c.brand}</p>
 <p class="result">Year: ${c.year}</p>
 <p class="result">Fuel: ${c.fuel}</p>
@@ -280,7 +299,6 @@ wishlist=wishlist.filter(x=>x!==id);
 localStorage.setItem("wishlist",JSON.stringify(wishlist));
 showWishlist();
 }
-
 function addCompare(id){
 if(compare.includes(id)){alert("Already added");return}
 if(compare.length>=3){alert("Maximum 3 cars only");return}
@@ -289,8 +307,7 @@ alert("Car added to compare!");
 }
 function showCompare(){
 let list=cars.filter(c=>compare.includes(c.id));
-openModal("<h2>⚖️ Compare Cars</h2>"+(list.map(c=>`<div class="result"><b>${c.name}</b><p>Brand: ${c.brand}</p><p>Power: ${c.power}</p><p>Fuel: ${c.fuel}</p><p>Price: ₹${c.price.toLocaleString("en-IN")}</p></div>`).join("")||"No cars selected.")+
-'<button onclick="compare=[];showCompare()">Clear Compare</button>');
+openModal("<h2>⚖️ Compare Cars</h2>"+(list.map(c=>`<div class="result"><b>${c.name}</b><p>Brand: ${c.brand}</p><p>Power: ${c.power}</p><p>Fuel: ${c.fuel}</p><p>Price: ₹${c.price.toLocaleString("en-IN")}</p></div>`).join("")||"No cars selected.")+'<button onclick="compare=[];showCompare()">Clear Compare</button>');
 }
 
 function openEMI(){
