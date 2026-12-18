@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIVEX | Premium Cars</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f6fa;
+    color:#222;
+    transition:.3s;
+}
+
+header{
+    background:#101827;
+    padding:20px 8%;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+}
+
+.logo span,footer span{
+    color:#ff5722;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+.nav-links a:hover{
+    color:#ff5722;
+}
+
+.nav-actions button{
+    background:none;
+    color:white;
+    border:none;
+    font-size:23px;
+    cursor:pointer;
+    margin-left:12px;
+}
+
+.menu-btn{
+    display:none;
+}
+
+/* HERO */
+
+.hero{
+    min-height:570px;
+    display:flex;
+    align-items:center;
+    padding:60px 10%;
+    background:
+    linear-gradient(90deg,#101827 25%,transparent),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600")
+    center/cover;
+    color:white;
+}
+
+.hero-content{
+    max-width:550px;
+}
+
+.tag{
+    color:#ff5722;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:58px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#ff5722;
+}
+
+.hero p{
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    background:#ff5722;
+    color:white;
+    padding:14px 25px;
+    border:none;
+    border-radius:5px;
+    text-decoration:none;
+    cursor:pointer;
+    margin-top:20px;
+    font-size:15px;
+}
+
+.btn:hover{
+    background:#e64a19;
+}
+
+/* CARS */
+
+.cars-section{
+    padding:75px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-title p{
+    color:#ff5722;
+    font-weight:bold;
+}
+
+.section-title h2{
+    font-size:36px;
+    margin-top:12px;
+}
+
+.filters{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:35px;
+}
+
+.filters input,.filters select{
+    padding:14px;
+    width:260px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    outline:none;
+}
+
+.car-container{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.car-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #0001;
+    transition:.3s;
+}
+
+.car-card:hover{
+    transform:translateY(-8px);
+}
+
+.car-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.car-info{
+    padding:22px;
+}
+
+.car-info h3{
+    font-size:24px;
+}
+
+.car-info p{
+    color:#777;
+    margin-top:12px;
+}
+
+.car-price{
+    color:#ff5722!important;
+    font-size:21px;
+    font-weight:bold;
+}
+
+.card-buttons{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.wishlist{
+    padding:12px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:20px;
+    margin-top:20px;
+}
+
+/* ABOUT */
+
+.about{
+    background:#101827;
+    color:white;
+    padding:85px 12%;
+    text-align:center;
+}
+
+.about h2{
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.about p{
+    line-height:1.8;
+}
+
+/* FEATURES */
+
+.features{
+    padding:70px 8%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    text-align:center;
+}
+
+.feature{
+    padding:30px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 4px 15px #0001;
+}
+
+.feature h3{
+    margin:15px 0;
+}
+
+/* BOOKING */
+
+.booking{
+    padding:75px 20px;
+    text-align:center;
+}
+
+.booking form{
+    max-width:450px;
+    margin:30px auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.booking input,.booking select{
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    outline:none;
+}
+
+.booking button{
+    width:100%;
+}
+
+/* FOOTER */
+
+footer{
+    background:#101827;
+    color:white;
+    text-align:center;
+    padding:35px;
+}
+
+footer p{
+    color:#aaa;
+    margin-top:15px;
+}
+
+/* DARK MODE */
+
+body.dark{
+    background:#080e19;
+    color:white;
+}
+
+body.dark .car-card,
+body.dark .feature{
+    background:#172235;
+    color:white;
+}
+
+body.dark .car-info p{
+    color:#ccc;
+}
+
+body.dark .filters input,
+body.dark .filters select,
+body.dark .booking input,
+body.dark .booking select{
+    background:#172235;
+    color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    header{
+        padding:18px 5%;
+    }
+
+    .menu-btn{
+        display:inline-block;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:65px;
+        left:0;
+        width:100%;
+        background:#101827;
+        flex-direction:column;
+        padding:25px;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .hero{
+        min-height:450px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .car-container{
+        grid-template-columns:1fr;
+    }
+
+    .filters{
+        flex-direction:column;
+    }
+
+    .filters input,.filters select{
+        width:100%;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="navbar">
+
+<h2 class="logo">DRIVE<span>X</span></h2>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#cars">Cars</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="nav-actions">
+<button id="themeBtn">🌙</button>
+<button class="menu-btn" id="menuBtn">☰</button>
+</div>
+
+</nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<p class="tag">PREMIUM CAR COLLECTION</p>
+
+<h1>Find Your <span>Dream Car</span></h1>
+
+<p>
+Discover luxury cars with amazing performance,
+advanced technology and elegant design.
+Your dream car is waiting for you!
+</p>
+
+<a href="#cars" class="btn">Explore Cars →</a>
+
+</div>
+</section>
+
+<!-- CARS -->
+
+<section class="cars-section" id="cars">
+
+<div class="section-title">
+<p>OUR COLLECTION</p>
+<h2>Explore Our Cars</h2>
+</div>
+
+<div class="filters">
+
+<input type="text" id="searchInput"
+placeholder="🔍 Search your dream car...">
+
+<select id="brandFilter">
+<option value="all">All Brands</option>
+<option value="BMW">BMW</option>
+<option value="Mercedes">Mercedes</option>
+<option value="Audi">Audi</option>
+<option value="Porsche">Porsche</option>
+</select>
+
+</div>
+
+<div class="car-container" id="carContainer"></div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<div class="feature">
+<h1>🚘</h1>
+<h3>Premium Cars</h3>
+<p>Explore premium luxury car collections.</p>
+</div>
+
+<div class="feature">
+<h1>💰</h1>
+<h3>Best Prices</h3>
+<p>Find your dream car at a great price.</p>
+</div>
+
+<div class="feature">
+<h1>⭐</h1>
+<h3>Best Experience</h3>
+<p>Enjoy a smooth car buying experience.</p>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<p class="tag">ABOUT DRIVEX</p>
+
+<h2>Your Journey Begins Here</h2>
+
+<p>
+DriveX is a premium car showroom website.
+We help customers explore luxury automobiles
+with modern designs, advanced features and
+excellent performance.
+</p>
+
+</section>
+
+<!-- BOOKING -->
+
+<section class="booking" id="contact">
+
+<h2>Book A Test Drive</h2>
+
+<p>Experience your favourite car today!</p>
+
+<form id="bookingForm">
+
+<input type="text" id="customerName"
+placeholder="Your Name" required>
+
+<input type="email" id="customerEmail"
+placeholder="Email Address" required>
+
+<select id="carSelect" required>
+<option value="">Select Your Car</option>
+<option>BMW M4</option>
+<option>Mercedes C-Class</option>
+<option>Audi R8</option>
+<option>Porsche 911</option>
+</select>
+
+<input type="date" id="bookingDate" required>
+
+<button type="submit" class="btn">Book Now</button>
+
+</form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>DRIVE<span>X</span></h2>
+
+<p>© 2026 DriveX. All Rights Reserved.</p>
+
+<p>Premium Cars | Luxury | Performance</p>
+
+</footer>
+
+<script>
+
+// CAR DATABASE
+
+const cars = [
+
+{
+name:"BMW M4",
+brand:"BMW",
+price:"₹1.55 Crore",
+image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800"
+},
+
+{
+name:"Mercedes C-Class",
+brand:"Mercedes",
+price:"₹61 Lakh",
+image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800"
+},
+
+{
+name:"Audi R8",
+brand:"Audi",
+price:"₹2.30 Crore",
+image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800"
+},
+
+{
+name:"Porsche 911",
+brand:"Porsche",
+price:"₹2 Crore",
+image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
+}
+
+];
+
+// DISPLAY CARS
+
+const carContainer =
+document.getElementById("carContainer");
+
+function displayCars(data){
+
+carContainer.innerHTML="";
+
+if(data.length===0){
+
+carContainer.innerHTML=
+"<h3>No Cars Found!</h3>";
+
+return;
+
+}
+
+data.forEach(car=>{
+
+const card=document.createElement("div");
+
+card.className="car-card";
+
+card.innerHTML=`
+
+<img src="${car.image}" alt="${car.name}">
+
+<div class="car-info">
+
+<h3>${car.name}</h3>
+
+<p>${car.brand} Premium Collection</p>
+
+<p class="car-price">${car.price}</p>
+
+<div class="card-buttons">
+
+<button class="btn">Book Test Drive</button>
+
+<button class="wishlist" aria-label="Add to wishlist"
+aria-pressed="false">♡</button>
+
+</div>
+
+</div>
+
+`;
+
+const wishBtn=card.querySelector(".wishlist");
+
+wishBtn.addEventListener("click",()=>{
+
+const active=wishBtn.getAttribute("aria-pressed")==="true";
+
+wishBtn.setAttribute("aria-pressed",String(!active));
+
+wishBtn.innerHTML=active?"♡":"❤️";
+
+});
+
+card.querySelector(".btn").addEventListener("click",()=>{
+
+document.getElementById("carSelect").value=car.name;
+
+document.getElementById("contact").scrollIntoView({
+behavior:"smooth"
+});
+
+});
+
+carContainer.appendChild(card);
+
+});
+
+}
+
+displayCars(cars);
+
+// SEARCH AND FILTER
+
+function filterCars(){
+
+const search=document.getElementById("searchInput")
+.value.toLowerCase();
+
+const brand=document.getElementById("brandFilter").value;
+
+const filtered=cars.filter(car=>{
+
+return car.name.toLowerCase().includes(search)&&
+(brand==="all"||car.brand===brand);
+
+});
+
+displayCars(filtered);
+
+}
+
+document.getElementById("searchInput")
+.addEventListener("input",filterCars);
+
+document.getElementById("brandFilter")
+.addEventListener("change",filterCars);
+
+// DARK MODE
+
+document.getElementById("themeBtn")
+.addEventListener("click",()=>{
+
+document.body.classList.toggle("dark");
+
+document.getElementById("themeBtn").innerText=
+document.body.classList.contains("dark")?"☀️":"🌙";
+
+});
+
+// MOBILE MENU
+
+document.getElementById("menuBtn")
+.addEventListener("click",()=>{
+
+document.getElementById("navLinks")
+.classList.toggle("active");
+
+});
+
+// BOOKING FORM
+
+document.getElementById("bookingForm")
+.addEventListener("submit",(event)=>{
+
+event.preventDefault();
+
+const name=document.getElementById("customerName").value;
+
+const car=document.getElementById("carSelect").value;
+
+const date=document.getElementById("bookingDate").value;
+
+alert(
+"Thank You "+name+"!\n"+
+"Car: "+car+"\n"+
+"Date: "+date+"\n"+
+"Your test drive request is received!"
+);
+
+event.target.reset();
+
+});
+
+// MINIMUM BOOKING DATE
+
+document.getElementById("bookingDate").min=
+new Date().toISOString().split("T")[0];
+
+</script>
+
+</body>
+</html>
