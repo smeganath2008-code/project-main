@@ -4,445 +4,403 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRIVEX | Ultimate Luxury Cars</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>DRIVEX | Luxury Cars</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --bg:#080b12;--card:#121a28;--text:#fff;--muted:#aab2c0;
- --gold:#ff5722;--gold2:#ff9d42;--border:#263044;
-}
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Outfit,sans-serif;background:var(--bg);color:var(--text);transition:.3s}
-body.light{--bg:#f3f5f9;--card:#fff;--text:#151923;--muted:#596273;--border:#dce1e9}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.container{width:90%;max-width:1250px;margin:auto}
-header{position:sticky;top:0;z-index:100;background:#090e19eF;backdrop-filter:blur(15px);border-bottom:1px solid #273044}
-.nav{height:75px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:27px;font-weight:800;color:#fff}.logo span{color:var(--gold)}
-.navlinks{display:flex;gap:25px;align-items:center;color:#ddd}
-.navlinks a:hover{color:var(--gold)}
-.nav button,.btn{border:0;background:linear-gradient(120deg,var(--gold),var(--gold2));color:white;padding:11px 19px;border-radius:8px;font-weight:700}
-.menu{display:none;background:none;color:white;border:0;font-size:25px}
-.hero{min-height:570px;display:flex;align-items:center;background:linear-gradient(90deg,#080b12 5%,#080b12bb 55%,transparent),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800') center/cover}
-.hero-content{max-width:650px;padding:90px 0}
-.tag{color:var(--gold2);font-weight:700;letter-spacing:3px}
-h1{font-size:clamp(40px,6vw,72px);line-height:1.08;margin:20px 0}
-h1 span,.section-title span{color:var(--gold)}
-.hero p{color:#d0d4df;font-size:17px;line-height:1.7;margin-bottom:28px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:35px 0}
-.stat,.panel{background:var(--card);padding:22px;border:1px solid var(--border);border-radius:14px}
-.stat h2{color:var(--gold);font-size:30px}.stat p{color:var(--muted)}
-section{padding:65px 0}
-.section-title{text-align:center;font-size:36px;margin-bottom:12px}
-.sub{text-align:center;color:var(--muted);margin-bottom:30px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
-input,select,textarea{background:var(--card);color:var(--text);border:1px solid var(--border);padding:13px;border-radius:8px;outline:none;width:100%}
-.toolbar input{flex:2;min-width:180px}.toolbar select{flex:1;min-width:150px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.car{background:var(--card);border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:.3s}
-.car:hover{transform:translateY(-7px);box-shadow:0 15px 35px #ff572222}
-.car img{width:100%;height:205px;object-fit:cover}
-.carbody{padding:18px}
-.carbody h3{font-size:21px;margin-bottom:7px}
-.carbody p{color:var(--muted);font-size:14px}
-.price{font-size:22px;color:var(--gold2);font-weight:800;margin:14px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button,.smallbtn{border:1px solid var(--gold);background:transparent;color:var(--gold2);padding:9px 12px;border-radius:7px}
-.actions button:hover,.smallbtn:hover{background:var(--gold);color:white}
-.primary{background:var(--gold)!important;color:white!important}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature{padding:25px;background:var(--card);border:1px solid var(--border);border-radius:13px}
-.feature h3{margin-bottom:10px;color:var(--gold2)}
-.panel h3{margin-bottom:18px}
-form{display:grid;gap:13px}
-.result{margin-top:15px;color:var(--gold2);font-size:18px;font-weight:700}
-footer{background:#080e18;padding:35px 0;text-align:center;color:#aaa}
-.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#000b;z-index:300;display:flex;align-items:center;justify-content:center;padding:15px}
-.modalbox{background:var(--card);color:var(--text);width:100%;max-width:650px;max-height:90vh;overflow:auto;padding:25px;border-radius:15px;border:1px solid var(--border)}
-.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.close{background:none;border:0;color:var(--text);font-size:25px}
-.listitem{padding:13px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:center}
-#topBtn{position:fixed;bottom:20px;right:20px;border:0;background:var(--gold);color:white;border-radius:50%;width:45px;height:45px;font-size:20px;display:none}
-.offer{background:linear-gradient(120deg,#7d250d,#e85b20);padding:35px;border-radius:15px;text-align:center}
-.offer h2{font-size:32px;margin-bottom:10px}
-.review{background:var(--card);padding:20px;border:1px solid var(--border);border-radius:12px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.gallery img{width:100%;height:130px;object-fit:cover;border-radius:8px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Outfit,sans-serif;scroll-behavior:smooth}
+:root{--bg:#080b12;--card:#121a28;--text:#fff;--muted:#aab3c5;--gold:#ff5722;--gold2:#ff9d42}
+body{background:var(--bg);color:var(--text)}
+body.light{--bg:#f4f6fa;--card:#fff;--text:#101828;--muted:#667085}
+nav{position:fixed;top:0;width:100%;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:18px 7%;background:#080b12ed;backdrop-filter:blur(15px)}
+.logo{font-size:28px;font-weight:800;color:var(--gold2)}
+.logo span{color:white}
+.navlinks{display:flex;gap:25px}
+.navlinks a{text-decoration:none;color:white}
+.navlinks a:hover{color:var(--gold2)}
+button{border:0;padding:12px 20px;border-radius:8px;background:linear-gradient(45deg,var(--gold),var(--gold2));color:white;font-weight:600;cursor:pointer;transition:.3s}
+button:hover{transform:translateY(-3px);box-shadow:0 5px 20px #ff572255}
+.secondary{background:#263247}
+.menu{display:none;color:white;font-size:25px;cursor:pointer}
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 7% 70px;background:linear-gradient(90deg,#000d,#0005),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800') center/cover}
+.hero-content{max-width:650px}
+.hero h1{font-size:65px;line-height:1.1;margin-bottom:20px}
+.hero h1 span,.section-title span{color:var(--gold2)}
+.hero p{font-size:18px;color:#ddd;line-height:1.7;margin-bottom:30px}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.outline{background:transparent;border:1px solid var(--gold2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:40px 7%;background:#101827}
+.stat{text-align:center}.stat h2{font-size:35px;color:var(--gold2)}
+.stat p{color:#aaa}
+section{padding:85px 7%}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:38px;margin-bottom:10px}
+.section-title p{color:var(--muted)}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+input,select,textarea{padding:13px;border:1px solid #344054;background:var(--card);color:var(--text);border-radius:8px;outline:none}
+.filters input{flex:1;min-width:180px}
+.car-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.car-card{background:var(--card);border-radius:15px;overflow:hidden;border:1px solid #263247;transition:.3s}
+.car-card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.car-card img{width:100%;height:220px;object-fit:cover}
+.car-info{padding:20px}
+.car-info h3{font-size:22px;margin-bottom:10px}
+.car-info p{color:var(--muted);margin:7px 0}
+.price{color:var(--gold2);font-size:24px;font-weight:800;margin:15px 0}
+.car-actions{display:flex;gap:8px;flex-wrap:wrap}
+.car-actions button{flex:1;padding:10px;min-width:90px}
+.about{background:#101827}
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-content img{width:100%;border-radius:15px}
+.about-content h2{font-size:38px;margin-bottom:20px}
+.about-content p{color:var(--muted);line-height:1.8;margin-bottom:20px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.feature{background:var(--card);padding:25px;border-radius:12px;text-align:center}
+.feature h3{color:var(--gold2);margin-bottom:12px}
+.feature p{color:var(--muted);margin-bottom:15px}
+.contact-box{max-width:650px;margin:auto;background:var(--card);padding:30px;border-radius:15px}
+.contact-box input,.contact-box textarea{width:100%;margin:10px 0}
+footer{padding:35px;background:#05070c;text-align:center;color:#aaa}
+footer span{color:var(--gold2)}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:2000;justify-content:center;align-items:center;padding:20px}
+.modal-content{background:var(--card);padding:30px;border-radius:15px;width:100%;max-width:550px;max-height:85vh;overflow:auto}
+.modal-content h2{margin-bottom:20px;color:var(--gold2)}
+.modal-content input,.modal-content textarea,.modal-content select{width:100%;margin:8px 0}
+.close{float:right;font-size:25px;cursor:pointer}
+#backTop{position:fixed;right:20px;bottom:20px;display:none;z-index:500}
+.result{padding:12px;background:#263247;border-radius:8px;margin:10px 0}
+@media(max-width:900px){.car-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:48px}}
 @media(max-width:650px){
- .navlinks{display:none;position:absolute;top:75px;left:0;width:100%;background:#101827;padding:25px;flex-direction:column}
- .navlinks.show{display:flex}.menu{display:block}.nav .desktop{display:none}
- .grid,.features,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
- .hero{min-height:500px}.hero-content{padding:65px 0}
- .section-title{font-size:29px}
+.navlinks{display:none;position:absolute;top:65px;left:0;width:100%;background:#101827;padding:25px;flex-direction:column}
+.navlinks.active{display:flex}.menu{display:block}
+.car-grid,.about-content,.feature-grid{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr)}
+.hero h1{font-size:40px}
 }
 </style>
 </head>
 
 <body>
-<header>
- <div class="container nav">
-  <a class="logo" href="#home">DRIVE<span>X</span></a>
-  <nav class="navlinks" id="navlinks">
-   <a href="#home">Home</a><a href="#cars">Cars</a><a href="#about">About</a>
-   <a href="#offers">Offers</a><a href="#contact">Contact</a>
-  </nav>
-  <div style="display:flex;gap:10px;align-items:center">
-   <button class="desktop" onclick="toggleTheme()">☀️</button>
-   <button class="desktop" onclick="loginModal()">Login</button>
-   <button class="menu" onclick="toggleMenu()">☰</button>
-  </div>
- </div>
+
+<nav>
+<div class="logo">DRIVE<span>X</span></div>
+<div class="navlinks" id="navlinks">
+<a href="#home">Home</a><a href="#cars">Cars</a>
+<a href="#about">About</a><a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</div>
+<div>
+<button onclick="toggleTheme()">☀️</button>
+<span class="menu" onclick="toggleMenu()">☰</span>
+</div>
+</nav>
+
+<header class="hero" id="home">
+<div class="hero-content">
+<h1>Experience The <span>Luxury</span> Drive</h1>
+<p>Discover premium luxury cars with exceptional performance, elegant design and world-class comfort.</p>
+<div class="hero-buttons">
+<button onclick="location.href='#cars'">Explore Cars</button>
+<button class="outline" onclick="location.href='#contact'">Contact Us</button>
+</div>
+</div>
 </header>
 
-<section class="hero" id="home">
- <div class="container hero-content">
-  <div class="tag">PREMIUM LUXURY CAR SHOWROOM</div>
-  <h1>Drive Your <span>Dream</span><br>Experience.</h1>
-  <p>Discover premium luxury cars. Explore performance, comfort and elegance with DRIVEX.</p>
-  <a href="#cars" class="btn">Explore Cars →</a>
- </div>
-</section>
-
-<div class="container stats">
- <div class="stat"><h2>50+</h2><p>Luxury Cars</p></div>
- <div class="stat"><h2>25+</h2><p>Brands</p></div>
- <div class="stat"><h2>10K+</h2><p>Happy Customers</p></div>
- <div class="stat"><h2>5★</h2><p>Customer Rating</p></div>
+<div class="stats">
+<div class="stat"><h2>500+</h2><p>Luxury Cars</p></div>
+<div class="stat"><h2>350+</h2><p>Happy Customers</p></div>
+<div class="stat"><h2>15+</h2><p>Car Brands</p></div>
+<div class="stat"><h2>10+</h2><p>Years Experience</p></div>
 </div>
 
 <section id="cars">
- <div class="container">
-  <h2 class="section-title">Explore Our <span>Cars</span></h2>
-  <p class="sub">Find the perfect car for your lifestyle.</p>
-  <div class="toolbar">
-   <input id="search" placeholder="🔍 Search car..." oninput="renderCars()">
-   <select id="brand" onchange="renderCars()"><option value="">All Brands</option><option>BMW</option><option>Mercedes</option><option>Audi</option><option>Porsche</option></select>
-   <select id="sort" onchange="renderCars()"><option value="">Sort by</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
-   <select id="maxPrice" onchange="renderCars()"><option value="">Any Price</option><option value="5000000">Below ₹50L</option><option value="10000000">Below ₹1Cr</option><option value="20000000">Below ₹2Cr</option></select>
-  </div>
-  <div class="grid" id="carGrid"></div>
- </div>
+<div class="section-title">
+<h2>Explore Our <span>Luxury Cars</span></h2>
+<p>Find your dream car with DRIVEX</p>
+</div>
+<div class="filters">
+<input id="searchCar" placeholder="Search car..." oninput="renderCars()">
+<select id="brandFilter" onchange="renderCars()">
+<option value="All">All Brands</option>
+<option>BMW</option><option>Mercedes</option><option>Audi</option><option>Porsche</option>
+</select>
+<select id="priceFilter" onchange="renderCars()">
+<option value="All">All Prices</option>
+<option value="5000000">Below ₹50 Lakhs</option>
+<option value="10000000">Below ₹1 Crore</option>
+</select>
+<select id="sortFilter" onchange="renderCars()">
+<option value="default">Sort By</option>
+<option value="low">Price Low to High</option>
+<option value="high">Price High to Low</option>
+</select>
+</div>
+<div class="car-grid" id="carGrid"></div>
 </section>
 
-<section id="offers">
- <div class="container offer">
-  <p>LIMITED TIME OFFER</p><h2>Drive Home Your Dream Car!</h2>
-  <p>Explore exclusive showroom offers and special deals.</p>
-  <a href="#cars" class="btn" style="display:inline-block;margin-top:18px">Explore Deals</a>
- </div>
+<section class="about" id="about">
+<div class="about-content">
+<div>
+<h2>Welcome To <span style="color:var(--gold2)">DRIVEX</span></h2>
+<p>DRIVEX is a premium luxury car showroom experience. Explore a collection of stylish and powerful cars. Our goal is to make your dream car journey simple.</p>
+<button onclick="location.href='#cars'">Explore Collection</button>
+</div>
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900" alt="Luxury Car">
+</div>
+<div class="feature-grid">
+<div class="feature"><h3>🏆 Premium Quality</h3><p>Explore luxury car collections.</p></div>
+<div class="feature"><h3>🚘 Test Drive</h3><p>Experience your dream car.</p></div>
+<div class="feature"><h3>🤝 Customer Support</h3><p>Get assistance when needed.</p></div>
+</div>
 </section>
 
-<section id="features">
- <div class="container">
-  <h2 class="section-title">Why Choose <span>DRIVEX?</span></h2>
-  <div class="features">
-   <div class="feature"><h3>🏎️ Premium Cars</h3><p>Explore a curated collection of luxury vehicles.</p></div>
-   <div class="feature"><h3>💎 Quality Service</h3><p>Customer-focused showroom experience.</p></div>
-   <div class="feature"><h3>🔒 Secure Booking</h3><p>Demo booking interface for your convenience.</p></div>
-   <div class="feature"><h3>💰 EMI Calculator</h3><p>Estimate your monthly car payment.</p></div>
-   <div class="feature"><h3>❤️ Wishlist</h3><p>Save your favourite cars.</p></div>
-   <div class="feature"><h3>⚖️ Compare</h3><p>Compare vehicle prices and specifications.</p></div>
-  </div>
- </div>
-</section>
-
-<section id="about">
- <div class="container two">
-  <div>
-   <h2 class="section-title" style="text-align:left">About <span>DRIVEX</span></h2>
-   <p style="color:var(--muted);line-height:1.9">DRIVEX is a luxury car showroom website concept designed to help customers explore cars, compare prices, save favourites and make demo booking requests.</p>
-  </div>
-  <div class="panel"><h3>Our Showroom</h3><p style="color:var(--muted);line-height:2">Premium car collection<br>Customer support<br>Car comparison<br>Booking assistance</p></div>
- </div>
-</section>
-
-<section id="tools">
- <div class="container two">
-  <div class="panel">
-   <h3>🧮 EMI Calculator</h3>
-   <label>Car Price (₹)</label><input type="number" id="loan" value="5000000">
-   <label>Down Payment (₹)</label><input type="number" id="down" value="1000000">
-   <label>Interest Rate (%)</label><input type="number" id="interest" value="9">
-   <label>Duration (Years)</label><input type="number" id="years" value="5">
-   <button class="btn" onclick="calculateEMI()">Calculate EMI</button>
-   <div class="result" id="emiResult"></div>
-  </div>
-  <div class="panel">
-   <h3>⚖️ Compare Cars</h3>
-   <select id="compare1"></select>
-   <select id="compare2"></select>
-   <button class="btn" style="margin-top:12px" onclick="compareCars()">Compare Now</button>
-   <div id="compareResult" style="margin-top:15px"></div>
-  </div>
- </div>
-</section>
-
-<section id="account">
- <div class="container two">
-  <div class="panel"><h3>❤️ My Wishlist</h3><div id="wishlist"></div></div>
-  <div class="panel"><h3>🕘 Recently Viewed</h3><div id="recent"></div></div>
- </div>
-</section>
-
-<section id="bookings">
- <div class="container two">
-  <div class="panel">
-   <h3>📅 Book a Car</h3>
-   <form id="bookingForm">
-    <input id="customer" placeholder="Your Name" required>
-    <input id="phone" placeholder="Phone Number" type="tel" pattern="[0-9]{10}" maxlength="10" required>
-    <select id="bookingCar" required><option value="">Select Car</option></select>
-    <input id="date" type="date" required>
-    <textarea id="message" placeholder="Message (optional)"></textarea>
-    <button class="btn">Submit Booking</button>
-   </form>
-   <p style="color:var(--muted);margin-top:10px;font-size:12px">Demo only: bookings are stored in this browser.</p>
-  </div>
-  <div class="panel"><h3>📋 My Bookings</h3><div id="myBookings"></div></div>
- </div>
-</section>
-
-<section id="reviews">
- <div class="container">
-  <h2 class="section-title">Customer <span>Reviews</span></h2>
-  <p class="sub">Share your feedback.</p>
-  <div class="two">
-   <div class="review"><h3>⭐⭐⭐⭐⭐</h3><p>Excellent collection and beautiful cars!</p><b>— Customer</b></div>
-   <div class="panel">
-    <form id="reviewForm">
-     <input id="reviewName" placeholder="Your Name" required>
-     <select id="rating"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option></select>
-     <textarea id="reviewText" placeholder="Write your review..." required></textarea>
-     <button class="btn">Post Review</button>
-    </form>
-   </div>
-  </div>
-  <div class="grid" id="reviewList" style="margin-top:20px"></div>
- </div>
-</section>
-
-<section id="admin">
- <div class="container panel">
-  <h2 class="section-title">Admin <span>Dashboard</span></h2>
-  <p class="sub">Demo dashboard – no secure admin authentication.</p>
-  <div class="stats">
-   <div class="stat"><h2 id="adminBookings">0</h2><p>Bookings</p></div>
-   <div class="stat"><h2 id="adminWishlist">0</h2><p>Wishlist Items</p></div>
-   <div class="stat"><h2 id="adminReviews">0</h2><p>Reviews</p></div>
-   <div class="stat"><h2 id="adminCars">12</h2><p>Cars</p></div>
-  </div>
-  <button class="btn" onclick="adminRefresh()">Refresh Dashboard</button>
- </div>
+<section id="services">
+<div class="section-title"><h2>Our <span>Services</span></h2><p>More features for your luxury experience</p></div>
+<div class="feature-grid">
+<div class="feature"><h3>❤️ Wishlist</h3><button onclick="showWishlist()">View Wishlist</button></div>
+<div class="feature"><h3>⚖️ Compare Cars</h3><button onclick="showCompare()">Compare Cars</button></div>
+<div class="feature"><h3>💰 EMI Calculator</h3><button onclick="openEMI()">Calculate EMI</button></div>
+<div class="feature"><h3>📅 Test Drive</h3><button onclick="openTestDrive()">Book Test Drive</button></div>
+<div class="feature"><h3>🤖 Car Assistant</h3><button onclick="openAssistant()">Ask Assistant</button></div>
+<div class="feature"><h3>📋 My Bookings</h3><button onclick="showBookings()">View Bookings</button></div>
+</div>
 </section>
 
 <section id="contact">
- <div class="container two">
-  <div><h2 class="section-title" style="text-align:left">Contact <span>Us</span></h2>
-   <p style="color:var(--muted);line-height:2">📍 DRIVEX Luxury Car Showroom<br>📞 +91 98765 43210<br>✉️ support@drivex.example</p>
-   <a class="btn" style="display:inline-block;margin-top:15px" href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp Support</a>
-  </div>
-  <div class="panel">
-   <h3>📩 Newsletter</h3>
-   <form id="newsletterForm">
-    <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
-    <button class="btn">Subscribe</button>
-   </form>
-   <p style="color:var(--muted);margin-top:10px">Demo subscription saved locally only.</p>
-  </div>
- </div>
+<div class="section-title"><h2>Contact <span>Us</span></h2><p>Get in touch with DRIVEX</p></div>
+<div class="contact-box">
+<form onsubmit="sendMessage(event)">
+<input id="contactName" placeholder="Your Name" required>
+<input id="contactEmail" type="email" placeholder="Your Email" required>
+<input id="contactPhone" placeholder="Phone Number">
+<textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+</div>
 </section>
 
-<footer><div class="container">© 2026 DRIVEX Luxury Cars | All Rights Reserved</div></footer>
+<footer>
+<p>© 2026 <span>DRIVEX</span>. All Rights Reserved.</p>
+<p>Premium Luxury Car Experience</p>
+</footer>
 
-<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button id="backTop" onclick="window.scrollTo(0,0)">↑</button>
 
-<div class="modal hidden" id="modal">
- <div class="modalbox">
-  <div class="modalhead"><h2 id="modalTitle">Car Details</h2><button class="close" onclick="closeModal()">×</button></div>
-  <div id="modalContent"></div>
- </div>
+<div class="modal" id="mainModal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">×</span>
+<div id="modalBody"></div>
+</div>
 </div>
 
 <script>
-"use strict";
-
 const cars=[
- {id:1,name:"BMW M4 Competition",brand:"BMW",price:14500000,year:2025,fuel:"Petrol",power:"503 HP",image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900"},
- {id:2,name:"Mercedes C-Class",brand:"Mercedes",price:6500000,year:2025,fuel:"Petrol",power:"201 HP",image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900"},
- {id:3,name:"Audi R8",brand:"Audi",price:25000000,year:2024,fuel:"Petrol",power:"562 HP",image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=900"},
- {id:4,name:"Porsche 911",brand:"Porsche",price:19000000,year:2025,fuel:"Petrol",power:"388 HP",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900"},
- {id:5,name:"BMW 7 Series",brand:"BMW",price:18000000,year:2025,fuel:"Diesel",power:"375 HP",image:"https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=900"},
- {id:6,name:"Mercedes AMG GT",brand:"Mercedes",price:25000000,year:2025,fuel:"Petrol",power:"577 HP",image:"https://images.unsplash.com/photo-1618843479618-39b6e9b5f9d2?w=900"},
- {id:7,name:"Audi A8",brand:"Audi",price:13500000,year:2025,fuel:"Petrol",power:"335 HP",image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=900"},
- {id:8,name:"Porsche Cayenne",brand:"Porsche",price:14000000,year:2025,fuel:"Petrol",power:"348 HP",image:"https://images.unsplash.com/photo-1520050206274-a1ae44613e6d?w=900"},
- {id:9,name:"BMW X5",brand:"BMW",price:10500000,year:2025,fuel:"Diesel",power:"282 HP",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900"},
- {id:10,name:"Mercedes G-Class",brand:"Mercedes",price:25000000,year:2025,fuel:"Petrol",power:"416 HP",image:"https://images.unsplash.com/photo-1519583272095-6433daf26b6e?w=900"},
- {id:11,name:"Audi Q8",brand:"Audi",price:11000000,year:2025,fuel:"Petrol",power:"335 HP",image:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=900"},
- {id:12,name:"Porsche Taycan",brand:"Porsche",price:17000000,year:2025,fuel:"Electric",power:"402 HP",image:"https://images.unsplash.com/photo-1611859266238-4b98091d9d9b?w=900"}
+{id:1,name:"BMW M4 Competition",brand:"BMW",price:14500000,year:2025,fuel:"Petrol",power:"503 HP",image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800"},
+{id:2,name:"Mercedes C-Class",brand:"Mercedes",price:6500000,year:2025,fuel:"Petrol",power:"255 HP",image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800"},
+{id:3,name:"Audi R8",brand:"Audi",price:25000000,year:2024,fuel:"Petrol",power:"602 HP",image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800"},
+{id:4,name:"Porsche 911",brand:"Porsche",price:19000000,year:2025,fuel:"Petrol",power:"379 HP",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"},
+{id:5,name:"BMW 7 Series",brand:"BMW",price:18000000,year:2025,fuel:"Diesel",power:"375 HP",image:"https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=800"},
+{id:6,name:"Mercedes AMG GT",brand:"Mercedes",price:27500000,year:2025,fuel:"Petrol",power:"577 HP",image:"https://images.unsplash.com/photo-1618843479618-39b6c8e8f6f1?w=800"},
+{id:7,name:"Audi A8",brand:"Audi",price:15000000,year:2024,fuel:"Petrol",power:"335 HP",image:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800"},
+{id:8,name:"Porsche Cayenne",brand:"Porsche",price:15000000,year:2025,fuel:"Petrol",power:"348 HP",image:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"},
+{id:9,name:"BMW X5",brand:"BMW",price:9500000,year:2025,fuel:"Diesel",power:"335 HP",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800"},
+{id:10,name:"Mercedes G-Class",brand:"Mercedes",price:25000000,year:2025,fuel:"Petrol",power:"416 HP",image:"https://images.unsplash.com/photo-1520031441872-265b7a0b2583?w=800"},
+{id:11,name:"Audi Q8",brand:"Audi",price:11000000,year:2025,fuel:"Petrol",power:"335 HP",image:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800"},
+{id:12,name:"Porsche Taycan",brand:"Porsche",price:17000000,year:2025,fuel:"Electric",power:"522 HP",image:"https://images.unsplash.com/photo-1611859266238-4b98091d9d9b?w=800"}
 ];
 
-const get=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
-const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-const money=n=>"₹"+Number(n).toLocaleString("en-IN");
-const findCar=id=>cars.find(c=>c.id===Number(id));
-let wishlist=get("dxWishlist"),recent=get("dxRecent");
+let wishlist=JSON.parse(localStorage.getItem("wishlist")||"[]");
+let compare=[];
+let bookings=JSON.parse(localStorage.getItem("bookings")||"[]");
 
 function renderCars(){
- let data=[...cars];
- const q=document.getElementById("search").value.toLowerCase();
- const brand=document.getElementById("brand").value;
- const sort=document.getElementById("sort").value;
- const max=document.getElementById("maxPrice").value;
- data=data.filter(c=>c.name.toLowerCase().includes(q)&&(!brand||c.brand===brand)&&(!max||c.price<=Number(max)));
- if(sort==="low")data.sort((a,b)=>a.price-b.price);
- if(sort==="high")data.sort((a,b)=>b.price-a.price);
- document.getElementById("carGrid").innerHTML=data.length?data.map(c=>`
- <article class="car">
-  <img src="${c.image}" alt="${c.name}" loading="lazy">
-  <div class="carbody">
-   <h3>${c.name}</h3><p>${c.brand} • ${c.year} • ${c.fuel}</p>
-   <div class="price">${money(c.price)}</div>
-   <div class="actions">
-    <button class="primary" onclick="details(${c.id})">Details</button>
-    <button onclick="toggleWish(${c.id})">${wishlist.includes(c.id)?"❤️":"♡"} Wishlist</button>
-    <button onclick="addCompare(${c.id})">Compare</button>
-    <button onclick="bookCar(${c.id})">Book Now</button>
-   </div>
-  </div>
- </article>`).join(""):"<p>No cars found.</p>";
+let search=document.getElementById("searchCar").value.toLowerCase();
+let brand=document.getElementById("brandFilter").value;
+let price=document.getElementById("priceFilter").value;
+let sort=document.getElementById("sortFilter").value;
+
+let filtered=cars.filter(c=>
+c.name.toLowerCase().includes(search)&&
+(brand==="All"||c.brand===brand)&&
+(price==="All"||c.price<=Number(price))
+);
+
+if(sort==="low")filtered.sort((a,b)=>a.price-b.price);
+if(sort==="high")filtered.sort((a,b)=>b.price-a.price);
+
+document.getElementById("carGrid").innerHTML=filtered.map(c=>`
+<div class="car-card">
+<img src="${c.image}" alt="${c.name}">
+<div class="car-info">
+<h3>${c.name}</h3>
+<p>Brand: ${c.brand}</p>
+<p>Year: ${c.year} | Fuel: ${c.fuel}</p>
+<p>Power: ${c.power}</p>
+<div class="price">₹${c.price.toLocaleString("en-IN")}</div>
+<div class="car-actions">
+<button onclick="viewCar(${c.id})">Details</button>
+<button class="secondary" onclick="addWishlist(${c.id})">❤️</button>
+<button class="secondary" onclick="addCompare(${c.id})">Compare</button>
+</div>
+</div>
+</div>`).join("")||"<p>No cars found.</p>";
 }
 
-function details(id){
- const c=findCar(id);
- recent=[id,...recent.filter(x=>x!==id)].slice(0,5);save("dxRecent",recent);
- document.getElementById("modalTitle").textContent=c.name;
- document.getElementById("modalContent").innerHTML=`
- <img src="${c.image}" style="width:100%;height:230px;object-fit:cover;border-radius:10px">
- <h2 style="margin:15px 0;color:var(--gold2)">${money(c.price)}</h2>
- <p>Brand: ${c.brand}<br>Year: ${c.year}<br>Fuel: ${c.fuel}<br>Power: ${c.power}</p>
- <div class="gallery"><img src="${c.image}"><img src="${c.image}"><img src="${c.image}"></div>
- <button class="btn" style="margin-top:15px" onclick="bookCar(${id})">Book This Car</button>`;
- openModal();renderRecent();
+function openModal(html){
+document.getElementById("modalBody").innerHTML=html;
+document.getElementById("mainModal").style.display="flex";
 }
-function openModal(){document.getElementById("modal").classList.remove("hidden")}
-function closeModal(){document.getElementById("modal").classList.add("hidden")}
-document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function closeModal(){
+document.getElementById("mainModal").style.display="none";
+}
+function viewCar(id){
+let c=cars.find(x=>x.id===id);
+openModal(`<h2>${c.name}</h2>
+<img src="${c.image}" style="width:100%;border-radius:10px">
+<p class="result">Brand: ${c.brand}</p>
+<p class="result">Year: ${c.year}</p>
+<p class="result">Fuel: ${c.fuel}</p>
+<p class="result">Power: ${c.power}</p>
+<h3 class="price">₹${c.price.toLocaleString("en-IN")}</h3>
+<button onclick="bookCar(${c.id})">Book Now</button>`);
+}
 
-function toggleWish(id){
- wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
- save("dxWishlist",wishlist);renderCars();renderWishlist();adminRefresh();
+function addWishlist(id){
+if(!wishlist.includes(id))wishlist.push(id);
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+alert("Added to Wishlist!");
 }
-function renderWishlist(){
- document.getElementById("wishlist").innerHTML=wishlist.length?wishlist.map(id=>{
- let c=findCar(id);return c?`<div class="listitem"><span>${c.name} – ${money(c.price)}</span><button class="smallbtn" onclick="toggleWish(${id})">Remove</button></div>`:"";
- }).join(""):"No favourites saved yet.";
+function showWishlist(){
+let list=cars.filter(c=>wishlist.includes(c.id));
+openModal("<h2>❤️ My Wishlist</h2>"+(list.map(c=>`<div class="result">${c.name} - ₹${c.price.toLocaleString("en-IN")} <button onclick="removeWishlist(${c.id})">Remove</button></div>`).join("")||"No wishlist cars."));
 }
-function renderRecent(){
- document.getElementById("recent").innerHTML=recent.length?recent.map(id=>{
- let c=findCar(id);return c?`<div class="listitem"><span>${c.name}</span><button class="smallbtn" onclick="details(${id})">View</button></div>`:"";
- }).join(""):"No recently viewed cars.";
+function removeWishlist(id){
+wishlist=wishlist.filter(x=>x!==id);
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+showWishlist();
 }
-let compareIds=[];
+
 function addCompare(id){
- if(compareIds.includes(id)){alert("Already added!");return}
- if(compareIds.length>=2){alert("Maximum 2 cars. Compare them first.");return}
- compareIds.push(id);updateCompareSelects();document.getElementById("tools").scrollIntoView();
+if(compare.includes(id)){alert("Already added");return}
+if(compare.length>=3){alert("Maximum 3 cars only");return}
+compare.push(id);
+alert("Car added to compare!");
 }
-function updateCompareSelects(){
- ["compare1","compare2"].forEach((id,i)=>{
- document.getElementById(id).innerHTML='<option value="">Select car</option>'+cars.map(c=>`<option value="${c.id}" ${compareIds[i]===c.id?"selected":""}>${c.name}</option>`).join("");
- });
+function showCompare(){
+let list=cars.filter(c=>compare.includes(c.id));
+openModal("<h2>⚖️ Compare Cars</h2>"+(list.map(c=>`<div class="result"><b>${c.name}</b><p>Brand: ${c.brand}</p><p>Power: ${c.power}</p><p>Fuel: ${c.fuel}</p><p>Price: ₹${c.price.toLocaleString("en-IN")}</p></div>`).join("")||"No cars selected.")+
+'<button onclick="compare=[];showCompare()">Clear Compare</button>');
 }
-function compareCars(){
- let a=findCar(document.getElementById("compare1").value),b=findCar(document.getElementById("compare2").value);
- if(!a||!b||a.id===b.id){alert("Select two different cars.");return}
- document.getElementById("compareResult").innerHTML=`
- <table style="width:100%;text-align:left;line-height:2">
- <tr><th>Details</th><th>${a.brand}</th><th>${b.brand}</th></tr>
- <tr><td>Model</td><td>${a.name}</td><td>${b.name}</td></tr>
- <tr><td>Price</td><td>${money(a.price)}</td><td>${money(b.price)}</td></tr>
- <tr><td>Year</td><td>${a.year}</td><td>${b.year}</td></tr>
- <tr><td>Fuel</td><td>${a.fuel}</td><td>${b.fuel}</td></tr>
- <tr><td>Power</td><td>${a.power}</td><td>${b.power}</td></tr></table>`;
+
+function openEMI(){
+openModal(`<h2>💰 EMI Calculator</h2>
+<input type="number" id="loanAmount" placeholder="Loan Amount (₹)" value="5000000">
+<input type="number" id="interest" placeholder="Interest Rate (%)" value="9">
+<input type="number" id="months" placeholder="Duration (Months)" value="60">
+<button onclick="calculateEMI()">Calculate EMI</button>
+<div id="emiResult" class="result"></div>`);
 }
 function calculateEMI(){
- let p=Number(document.getElementById("loan").value)-Number(document.getElementById("down").value);
- let annual=Number(document.getElementById("interest").value);
- let years=Number(document.getElementById("years").value);
- if(p<=0||annual<0||years<=0||!Number.isFinite(p+annual+years)){alert("Enter valid values.");return}
- let r=annual/1200,n=years*12;
- let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
- document.getElementById("emiResult").innerHTML=`Estimated Monthly EMI: ${money(Math.round(emi))}<br><small>Illustrative estimate only.</small>`;
+let p=Number(document.getElementById("loanAmount").value);
+let r=Number(document.getElementById("interest").value)/1200;
+let n=Number(document.getElementById("months").value);
+if(!p||!n||p<0||n<1||r<0){alert("Enter valid values");return}
+let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+document.getElementById("emiResult").innerHTML="Monthly EMI: <b>₹"+Math.round(emi).toLocaleString("en-IN")+"</b>";
 }
 
 function bookCar(id){
- document.getElementById("bookingCar").value=id;
- closeModal();document.getElementById("bookings").scrollIntoView({behavior:"smooth"});
+let c=cars.find(x=>x.id===id);
+openModal(`<h2>📋 Book ${c.name}</h2>
+<form onsubmit="saveBooking(event,${id})">
+<input id="bookName" placeholder="Your Name" required>
+<input id="bookPhone" placeholder="Phone Number" required>
+<input id="bookEmail" type="email" placeholder="Email" required>
+<input id="bookDate" type="date" required>
+<button type="submit">Confirm Booking</button>
+</form>`);
 }
-document.getElementById("bookingForm").addEventListener("submit",e=>{
- e.preventDefault();
- let bookings=get("dxBookings");
- bookings.push({name:document.getElementById("customer").value,phone:document.getElementById("phone").value,car:Number(document.getElementById("bookingCar").value),date:document.getElementById("date").value,message:document.getElementById("message").value});
- save("dxBookings",bookings);e.target.reset();renderBookings();adminRefresh();alert("Demo booking submitted!");
+function saveBooking(e,id){
+e.preventDefault();
+bookings.push({
+id:Date.now(),car:id,
+name:document.getElementById("bookName").value,
+phone:document.getElementById("bookPhone").value,
+email:document.getElementById("bookEmail").value,
+date:document.getElementById("bookDate").value
 });
-function renderBookings(){
- let data=get("dxBookings");
- document.getElementById("myBookings").innerHTML=data.length?data.map((b,i)=>`<div class="listitem"><span>${b.name}<br>${findCar(b.car)?.name||"Car"}<br>${b.date}</span><button class="smallbtn" onclick="deleteBooking(${i})">Delete</button></div>`).join(""):"No bookings yet.";
+localStorage.setItem("bookings",JSON.stringify(bookings));
+closeModal();
+alert("Booking request saved!");
 }
-function deleteBooking(i){let b=get("dxBookings");b.splice(i,1);save("dxBookings",b);renderBookings();adminRefresh()}
+function showBookings(){
+openModal("<h2>📋 My Bookings</h2>"+(bookings.map(b=>`<div class="result"><b>${cars.find(c=>c.id===b.car)?.name||"Car"}</b><p>Name: ${b.name}</p><p>Date: ${b.date}</p><button onclick="deleteBooking(${b.id})">Delete</button></div>`).join("")||"No bookings yet."));
+}
+function deleteBooking(id){
+bookings=bookings.filter(b=>b.id!==id);
+localStorage.setItem("bookings",JSON.stringify(bookings));
+showBookings();
+}
 
-document.getElementById("reviewForm").addEventListener("submit",e=>{
- e.preventDefault();let data=get("dxReviews");
- data.push({name:document.getElementById("reviewName").value,rating:Number(document.getElementById("rating").value),text:document.getElementById("reviewText").value});
- save("dxReviews",data);e.target.reset();renderReviews();adminRefresh();
+function openTestDrive(){
+openModal(`<h2>📅 Test Drive Booking</h2>
+<form onsubmit="saveTestDrive(event)">
+<input id="tdName" placeholder="Your Name" required>
+<input id="tdPhone" placeholder="Phone Number" required>
+<select id="tdCar">${cars.map(c=>`<option>${c.name}</option>`).join("")}</select>
+<input type="date" id="tdDate" required>
+<button type="submit">Book Test Drive</button>
+</form>`);
+}
+function saveTestDrive(e){
+e.preventDefault();
+let tests=JSON.parse(localStorage.getItem("testDrives")||"[]");
+tests.push({
+name:document.getElementById("tdName").value,
+phone:document.getElementById("tdPhone").value,
+car:document.getElementById("tdCar").value,
+date:document.getElementById("tdDate").value
 });
-function renderReviews(){
- let data=get("dxReviews");
- document.getElementById("reviewList").innerHTML=data.map(r=>`<div class="review"><h3>${"⭐".repeat(r.rating)}</h3><p>${escapeHTML(r.text)}</p><b>— ${escapeHTML(r.name)}</b></div>`).join("");
+localStorage.setItem("testDrives",JSON.stringify(tests));
+closeModal();
+alert("Test drive request saved!");
 }
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-document.getElementById("newsletterForm").addEventListener("submit",e=>{
- e.preventDefault();let list=get("dxNewsletter");
- list.push(document.getElementById("newsletterEmail").value);
- save("dxNewsletter",list);e.target.reset();alert("Demo subscription saved!");
+function openAssistant(){
+openModal(`<h2>🤖 DRIVEX Car Assistant</h2>
+<p>Ask about cars, budget or brands.</p>
+<input id="assistantQuestion" placeholder="Example: Best BMW car?">
+<button onclick="askAssistant()">Ask</button>
+<div id="assistantAnswer" class="result"></div>`);
+}
+function askAssistant(){
+let q=document.getElementById("assistantQuestion").value.toLowerCase();
+let answer="";
+if(q.includes("bmw"))answer="BMW M4 Competition is a sporty option.";
+else if(q.includes("audi"))answer="Audi R8 is a performance-focused option.";
+else if(q.includes("mercedes"))answer="Mercedes C-Class is a luxury sedan option.";
+else if(q.includes("porsche"))answer="Porsche 911 is a popular sports car.";
+else if(q.includes("budget")||q.includes("price"))answer="Use the price filter to explore cars within your budget.";
+else answer="Tell me your preferred brand or budget to find a suitable car.";
+document.getElementById("assistantAnswer").innerText=answer;
+}
+
+function sendMessage(e){
+e.preventDefault();
+alert("Thank you! Your demo message has been submitted.");
+e.target.reset();
+}
+function toggleTheme(){
+document.body.classList.toggle("light");
+}
+function toggleMenu(){
+document.getElementById("navlinks").classList.toggle("active");
+}
+window.addEventListener("scroll",()=>{
+document.getElementById("backTop").style.display=window.scrollY>300?"block":"none";
 });
-function adminRefresh(){
- document.getElementById("adminBookings").textContent=get("dxBookings").length;
- document.getElementById("adminWishlist").textContent=wishlist.length;
- document.getElementById("adminReviews").textContent=get("dxReviews").length;
- document.getElementById("adminCars").textContent=cars.length;
-}
-function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("dxTheme",document.body.classList.contains("light")?"light":"dark")}
-function toggleMenu(){document.getElementById("navlinks").classList.toggle("show")}
-document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("show")));
-
-function loginModal(){
- document.getElementById("modalTitle").textContent="Login / Register Demo";
- document.getElementById("modalContent").innerHTML=`
- <form id="loginForm">
- <input id="loginName" placeholder="Your Name" required>
- <input id="loginEmail" type="email" placeholder="Email Address" required>
- <input id="loginPassword" type="password" placeholder="Password" required>
- <button class="btn">Continue (Demo)</button></form>
- <p style="margin-top:12px;color:var(--muted)">Demo only. No real account or secure authentication is created.</p>`;
- openModal();
- document.getElementById("loginForm").addEventListener("submit",e=>{
- e.preventDefault();alert("Demo login form submitted. Connect a secure backend for real accounts.");closeModal();
- });
-}
-document.getElementById("date").min=new Date().toISOString().split("T")[0];
-document.getElementById("bookingCar").innerHTML='<option value="">Select Car</option>'+cars.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
-updateCompareSelects();
-renderCars();renderWishlist();renderRecent();renderBookings();renderReviews();adminRefresh();
-if(localStorage.getItem("dxTheme")==="light")document.body.classList.add("light");
-window.addEventListener("scroll",()=>{document.getElementById("topBtn").style.display=window.scrollY>300?"block":"none"});
+renderCars();
 </script>
 </body>
 </html>
